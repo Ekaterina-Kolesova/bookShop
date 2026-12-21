@@ -39,3 +39,44 @@ function renderCart() {
 
   cartTotal.textContent = `${total} ₽`;
 }
+
+// ---------- Блок действий с корзиной (используется в каталоге и таблице) ----------
+function createCartActions(book) {
+  const actions = document.createElement("div");
+  actions.className = "card__actions";
+
+  const qty = getCartQty(book.id);
+
+  if (qty === 0) {
+    const addBtn = document.createElement("button");
+    addBtn.className = "btn btn--emerald btn--small";
+    addBtn.type = "button";
+    addBtn.textContent = "В корзину";
+    addBtn.addEventListener("click", () => addToCart(book));
+    actions.append(addBtn);
+  } else {
+    const label = document.createElement("span");
+    label.className = "card__in-cart";
+    label.textContent = "В корзине";
+
+    const minus = document.createElement("button");
+    minus.className = "btn btn--powder btn--small";
+    minus.type = "button";
+    minus.textContent = "−";
+    minus.addEventListener("click", () => decreaseFromCart(book));
+
+    const count = document.createElement("span");
+    count.className = "card__qty";
+    count.textContent = qty;
+
+    const plus = document.createElement("button");
+    plus.className = "btn btn--emerald btn--small";
+    plus.type = "button";
+    plus.textContent = "+";
+    plus.addEventListener("click", () => addToCart(book));
+
+    actions.append(label, minus, count, plus);
+  }
+
+  return actions;
+}

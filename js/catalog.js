@@ -1,3 +1,4 @@
+// ---------- Сценарий 1: отрисовка каталога + фильтр (input/change) ----------
 function renderCatalog() {
   const query = searchInput.value.trim().toLowerCase();
   const genre = genreSelect.value;
@@ -9,7 +10,10 @@ function renderCatalog() {
     return matchText && matchGenre;
   });
 
-  if (filtered.length === 0) { emptyMsg.hidden = false; return; }
+  if (filtered.length === 0) {
+    emptyMsg.hidden = false;
+    return;
+  }
   emptyMsg.hidden = true;
 
   filtered.forEach(book => {
@@ -38,41 +42,7 @@ function renderCatalog() {
     price.className = "card__price";
     price.textContent = `${book.price} ₽`;
 
-    const actions = document.createElement("div");
-    actions.className = "card__actions";
-
-    const qty = getCartQty(book.id);
-
-    if (qty === 0) {
-      const addBtn = document.createElement("button");
-      addBtn.className = "btn btn--emerald btn--small";
-      addBtn.type = "button";
-      addBtn.textContent = "В корзину";
-      addBtn.addEventListener("click", () => addToCart(book));
-      actions.append(addBtn);
-    } else {
-      const label = document.createElement("span");
-      label.className = "card__in-cart";
-      label.textContent = "В корзине";
-
-      const minus = document.createElement("button");
-      minus.className = "btn btn--powder btn--small";
-      minus.type = "button";
-      minus.textContent = "−";
-      minus.addEventListener("click", () => decreaseFromCart(book));
-
-      const count = document.createElement("span");
-      count.className = "card__qty";
-      count.textContent = qty;
-
-      const plus = document.createElement("button");
-      plus.className = "btn btn--emerald btn--small";
-      plus.type = "button";
-      plus.textContent = "+";
-      plus.addEventListener("click", () => addToCart(book));
-
-      actions.append(label, minus, count, plus);
-    }
+    const actions = createCartActions(book);
 
     card.append(img, title, author, rating, price, actions);
 
@@ -85,10 +55,12 @@ function renderCatalog() {
   });
 }
 
+// ---------- Изменение корзины из каталога ----------
 function addToCart(book) {
   cart[book.id] = (cart[book.id] || 0) + 1;
   renderCatalog();
   renderCart();
+  renderBestsellers();
 }
 
 function decreaseFromCart(book) {
@@ -97,4 +69,5 @@ function decreaseFromCart(book) {
   if (cart[book.id] <= 0) delete cart[book.id];
   renderCatalog();
   renderCart();
+  renderBestsellers();
 }

@@ -1,3 +1,4 @@
+// ---------- Генерация таблицы «Хиты продаж» (топ-10) ----------
 function renderBestsellers() {
   const tbody = document.querySelector("#bestsellersBody");
   if (!tbody) return;
@@ -34,12 +35,7 @@ function renderBestsellers() {
     tdRating.textContent = `★ ${book.rating.toFixed(1)}`;
 
     const tdAction = document.createElement("td");
-    const btn = document.createElement("button");
-    btn.className = "btn btn--emerald btn--small";
-    btn.type = "button";
-    btn.textContent = "В корзину";
-    btn.addEventListener("click", () => addToCart(book));
-    tdAction.append(btn);
+    tdAction.append(createCartActions(book));
 
     tr.append(tdPlace, tdTitle, tdAuthor, tdPrice, tdRating, tdAction);
     tbody.append(tr);
