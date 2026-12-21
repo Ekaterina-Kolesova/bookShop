@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Изумрудная полка — книжный интернет-магазин</title>
+  <meta name="description" content="Книжный интернет-магазин «Изумрудная полка»: каталог книг, фильтры, корзина и оформление заказа.">
+  <meta property="og:title" content="Изумрудная полка — книжный магазин">
+  <meta property="og:description" content="Каталог книг с фильтрацией и корзиной.">
+  <meta property="og:image" content="assets/images/og-cover.webp">
+  <link rel="icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="header">
+    <a class="logo" href="#top">📚 Изумрудная полка</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#catalog">Каталог</a></li>
+        <li><a class="nav__link" href="#bestsellers">Хиты продаж</a></li>
+        <li><a class="nav__link" href="#order">Заказ</a></li>
+      </ul>
+    </nav>  
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Книги, которые хочется держать в руках</h1>
+      <p class="hero__text">Изумрудная полка — небольшой книжный магазин с личной подборкой.</p>
+      <a class="btn btn--emerald" href="#catalog">Перейти в каталог</a>
+    </section>
+
+    <!-- КАТАЛОГ -->
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Каталог книг</h2>
+
+      <div class="filters">
+        <label class="field">
+          <span>Поиск</span>
+          <input type="text" id="searchInput" placeholder="Название или автор">
+        </label>
+        <label class="field">
+          <span>Жанр</span>
+          <select id="genreSelect">
+            <option value="all">Все жанры</option>
+            <option value="fiction">Художественная</option>
+            <option value="science">Научпоп</option>
+            <option value="business">Бизнес</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="catalog__grid" id="catalogGrid"><!-- карточки через JS --></div>
+      <p class="empty" id="emptyMsg" hidden>Ничего не найдено</p>
+    </section>
+
+    <!-- ТАБЛИЦА: ХИТЫ ПРОДАЖ (ТОП-10) -->
+    <section id="bestsellers" class="bestsellers" aria-labelledby="bestsellers-title">
+      <table class="bestsellers__table" id="bestsellersTable">
+        <thead>
+          <tr>
+            <th colspan="6" id="bestsellers-title" class="bestsellers__caption">
+              Хиты продаж — топ-10
+            </th>
+          </tr>
+          <tr>
+            <th>Место</th>
+            <th>Книга</th>
+            <th>Автор</th>
+            <th>Цена</th>
+            <th>Рейтинг</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody id="bestsellersBody"></tbody>
+      </table>
+    </section>
+
+    <!-- КОРЗИНА -->
+    <section id="cart" class="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Корзина</h2>
+      <ul class="cart__list" id="cartList"></ul>
+      <p class="cart__total">Итого: <strong id="cartTotal">0 ₽</strong></p>
+    </section>
+
+    <!-- ФОРМА ЗАКАЗА -->
+    <section id="order" class="order" aria-labelledby="order-title">
+      <h2 id="order-title">Оформление заказа</h2>
+      <form class="form" id="orderForm" novalidate>
+        <label class="field">
+          <span>Имя *</span>
+          <input type="text" id="name" name="name" placeholder="Иван Иванов" required minlength="2">
+        </label>
+        <label class="field">
+          <span>Email *</span>
+          <input type="email" id="email" name="email" placeholder="you@mail.ru" required>
+        </label>      
+        <label class="field">
+          <span>Способ доставки</span>
+          <select id="delivery" name="delivery">
+            <option value="pickup">Самовывоз</option>
+            <option value="courier">Курьер</option>
+            <option value="post">Почта</option>
+          </select>
+        </label>
+        <fieldset class="field">
+          <legend>Оплата</legend>
+          <label><input type="radio" name="pay" value="card" checked> Карта</label>
+          <label><input type="radio" name="pay" value="cash"> Наличные</label>
+        </fieldset>
+        <label class="field">
+          <span>Комментарий</span>
+          <textarea id="comment" name="comment" rows="3" placeholder="Пожелания к заказу"></textarea>
+        </label>        
+        <button class="btn btn--emerald" type="submit" id="submitBtn" disabled>Оформить заказ</button>
+        <p class="form__msg" id="formMsg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- МОДАЛЬНОЕ ОКНО КНИГИ -->
+    <div class="modal" id="bookModal" hidden>
+      <div class="modal__overlay" id="modalOverlay"></div>
+      <div class="modal__content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal__close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+
+        <div class="modal__body">
+          <img class="modal__cover" id="modalCover" src="" alt="">
+
+          <div class="modal__info">
+            <h2 class="modal__title" id="modalTitle"></h2>
+            <p class="modal__author" id="modalAuthor"></p>
+            <p class="modal__desc" id="modalDesc"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Изумрудная полка. Учебный проект.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

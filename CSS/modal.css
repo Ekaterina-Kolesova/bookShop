@@ -1,0 +1,113 @@
+/* МОДАЛЬНОЕ ОКНО */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal[hidden] { display: none; }
+
+.modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 79, 68, .55);
+}
+
+.modal__content {
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  animation: modalIn .2s ease-out;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Обложка слева, текст справа */
+.modal__body {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.modal__cover {
+  flex: 0 0 220px;
+  width: 220px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.modal__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.modal__title {
+  margin: 0 0 6px;
+  color: var(--emerald-dark);
+  font-size: 1.4rem;
+}
+.modal__author {
+  margin: 0 0 16px;
+  color: #5b6f6a;
+  font-style: italic;
+}
+.modal__desc {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.modal__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--powder);
+  color: var(--emerald-dark);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s;
+}
+.modal__close:hover { background: var(--powder-dark); }
+.modal__close:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
+
+/* Тёмная тема */
+body.dark .modal__content { background: #16302b; color: var(--text); }
+body.dark .modal__title { color: #e9f2ef; }
+body.dark .modal__author { color: #9bb5ad; }
+
+/* Мобильная версия — колонка */
+@media (max-width: 767px) {
+  .modal__content {
+    padding: 22px 20px;
+  }
+
+  .modal__body {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal__cover {
+    flex: 0 0 auto;
+    width: 180px;
+    height: 240px;
+  }
+
+  .modal__info {
+    text-align: center;
+  }
+}

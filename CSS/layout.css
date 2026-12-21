@@ -1,0 +1,33 @@
+/* HEADER */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 16px 24px;
+  background: var(--emerald); color: #fff;
+}
+.logo { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+.nav__list { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.nav__link { color: #fff; text-decoration: none; }
+.nav__link:hover { text-decoration: underline; }
+.nav__link:focus-visible { outline: 3px solid var(--powder); outline-offset: 2px; }
+
+/* HERO */
+.hero { padding: 64px 24px; text-align: center; background: var(--emerald-light); }
+.hero h1 { font-size: 2.4rem; margin: 0 0 12px; color: var(--emerald-dark); }
+
+/* СЕКЦИИ */
+.catalog { padding: 40px 24px; }
+.bestsellers { padding: 40px 24px; }
+.cart { padding: 40px 24px; background: var(--emerald-light); }
+.order { padding: 40px 24px; text-align: center; }
+.order .form { text-align: left; }
+.footer { padding: 24px; text-align: center; background: var(--emerald-dark); color: #fff; }
+
+/* БРЕЙКПОИНТЫ */
+@media (max-width: 1023px) {
+  .hero h1 { font-size: 2rem; }
+}
+@media (max-width: 767px) {
+  .header { flex-wrap: wrap; }
+  .nav__list { flex-wrap: wrap; gap: 12px; }
+  .hero { padding: 40px 16px; }
+}

@@ -1,0 +1,21 @@
+:root {
+  --emerald: #0f6b5c;
+  --emerald-dark: #0a4f44;
+  --emerald-light: #e6f2ef;
+  --powder: #f4dfe3;
+  --powder-dark: #e8c4cb;
+  --text: #1c2b28;
+  --bg: #fbfdfc;
+  --danger: #b3455a;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+

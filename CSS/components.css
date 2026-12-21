@@ -1,0 +1,111 @@
+/* КНОПКИ */
+.btn {
+  display: inline-block; padding: 10px 18px; border: none;
+  border-radius: var(--radius); cursor: pointer;
+  font-weight: 600; transition: background .2s, transform .1s;
+}
+.btn--emerald { background: var(--emerald); color: #fff; }
+.btn--emerald:hover { background: var(--emerald-dark); }
+.btn--emerald:active { transform: scale(.97); }
+.btn--powder { background: var(--powder); color: var(--emerald-dark); }
+.btn--powder:hover { background: var(--powder-dark); }
+.btn:focus-visible { outline: 3px solid var(--powder); outline-offset: 2px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn--small { padding: 6px 12px; font-size: .85rem; }
+
+/* ФИЛЬТРЫ */
+.filters { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field input, .field select, .field textarea {
+  padding: 10px 12px; border: 1px solid #cfdcd8; border-radius: 10px;
+  font: inherit;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 3px solid var(--powder); border-color: var(--emerald);
+}
+
+/* КАТАЛОГ — горизонтальная лента */
+.catalog__grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 4px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--emerald) var(--emerald-light);
+}
+.catalog__grid .card {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+}
+.catalog__grid::-webkit-scrollbar { height: 8px; }
+.catalog__grid::-webkit-scrollbar-track {
+  background: var(--emerald-light); border-radius: 8px;
+}
+.catalog__grid::-webkit-scrollbar-thumb {
+  background: var(--emerald); border-radius: 8px;
+}
+.catalog__grid::-webkit-scrollbar-thumb:hover { background: var(--emerald-dark); }
+
+/* КАРТОЧКА */
+.card {
+  background: #fff; border: 1px solid var(--emerald-light);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: box-shadow .2s;
+}
+.card:hover { box-shadow: 0 6px 20px rgba(15,107,92,.15); }
+.card__img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
+.card__title { margin: 0; font-size: 1.05rem; }
+.card__author { margin: 0; color: #5b6f6a; font-size: .9rem; }
+.card__rating { margin: 0; color: var(--emerald-dark); font-weight: 700; font-size: .95rem; }
+.card__price { font-weight: 700; color: var(--emerald-dark); }
+.card__actions { display: flex; gap: 8px; align-items: center; margin-top: auto; flex-wrap: wrap; }
+.card__in-cart { font-weight: 600; color: var(--emerald-dark); font-size: .9rem; }
+.card__qty { min-width: 20px; text-align: center; font-weight: 700; color: var(--emerald-dark); }
+
+/* ТАБЛИЦА: ХИТЫ ПРОДАЖ */
+.bestsellers__table { width: 100%; border-collapse: collapse; background: #fff; }
+.bestsellers__table th,
+.bestsellers__table td {
+  padding: 10px 12px; border: 1px solid #d8e6e1; text-align: left;
+}
+.bestsellers__table thead th { background: var(--emerald); color: #fff; }
+.bestsellers__table tbody tr:hover { background: var(--powder); }
+
+.bestsellers__caption {
+  text-align: left; font-size: 1.1rem;
+  background: var(--emerald-dark); color: #fff;
+  padding: 12px 14px;
+}
+
+.bestsellers__table tbody tr.row--gold   { background: #fbf3d1; }
+.bestsellers__table tbody tr.row--silver { background: #eef1f4; }
+.bestsellers__table tbody tr.row--bronze { background: #f6e4d2; }
+
+.bestsellers__table tbody tr.row--gold:hover   { background: #f6e9b8; }
+.bestsellers__table tbody tr.row--silver:hover { background: #e2e7ec; }
+.bestsellers__table tbody tr.row--bronze:hover { background: #efd5bb; }
+
+.bestsellers__place { font-weight: 700; white-space: nowrap; }
+.bestsellers__rating { color: var(--emerald-dark); font-weight: 700; white-space: nowrap; }
+
+/* КОРЗИНА */
+.cart__list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.cart__item { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px 14px; border-radius: 10px; }
+.cart__total { font-size: 1.1rem; }
+
+/* ФОРМА */
+.form { max-width: 520px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.form__msg { min-height: 1.2em; font-weight: 600; }
+.form__msg--error { color: var(--danger); }
+.form__msg--ok { color: var(--emerald); }
+
+/* БРЕЙКПОИНТЫ для компонентов */
+@media (max-width: 1023px) {
+  .catalog__grid .card { flex: 0 0 220px; }
+}
+@media (max-width: 767px) {
+  .catalog__grid .card { flex: 0 0 200px; }
+  .catalog__grid { gap: 14px; }
+}
