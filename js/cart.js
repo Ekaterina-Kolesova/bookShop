@@ -8,6 +8,7 @@ function removeFromCart(id) {
   delete cart[id];
   renderCatalog();
   renderCart();
+  renderBestsellers()
 }
 
 function renderCart() {
