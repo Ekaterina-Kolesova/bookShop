@@ -31,6 +31,8 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding: 8px 4px 20px;
+  width: 100%;
+  max-width: 100%;
   scrollbar-width: thin;
   scrollbar-color: var(--emerald) var(--emerald-light);
 }
